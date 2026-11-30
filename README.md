@@ -2,7 +2,7 @@
 
 Brain tumour classifier trained on MRI scans. Upload a scan, get a prediction across 4 classes: glioma, meningioma, pituitary tumor, or no tumor.
 
-**[Try it live →](https://neurroscan.streamlit.app)**
+**[Try it live →]((https://neuroscan-web.vercel.app/))**
 
 > Educational project only. Not a medical device. Don't use this to make health decisions.
 
