@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A browser-based brain MRI classification demo." />
+    <title>NeuroScan | Brain MRI Classifier</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">NeuroScan</p>
+        <h1>Brain MRI classifier</h1>
+        <p>Upload a brain MRI image to explore a local, browser-based model prediction.</p>
+        <p id="model-status" class="model-status" role="status">Loading AI model…</p>
+        <div class="progress-track" aria-hidden="true"><span id="loading-progress"></span></div>
+      </header>
+
+      <section class="workspace" aria-label="Image classification">
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload an MRI image">
+          <input id="file-input" type="file" accept="image/*" hidden />
+          <div id="upload-prompt">
+            <span class="upload-icon">↑</span>
+            <h2>Drop an MRI image here</h2>
+            <p>or click to browse from your device</p>
+          </div>
+          <img id="preview" alt="Selected MRI preview" hidden />
+        </div>
+
+        <section id="result-card" class="result-card" hidden aria-live="polite">
+          <p id="result-label" class="result-label"></p>
+          <p id="confidence" class="confidence"></p>
+          <p id="low-confidence" class="low-confidence" hidden>This result has low confidence. Please use a clearer image or seek professional review.</p>
+          <div id="probability-bars" class="probability-bars"></div>
+          <button id="reset-button" type="button">Try another image</button>
+        </section>
+      </section>
+
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+
+      <section class="samples" aria-labelledby="samples-heading">
+        <h2 id="samples-heading">Try a sample image</h2>
+        <div class="sample-grid">
+          <button class="sample-button" type="button" data-sample="samples/sample-1.jpg"><img src="samples/sample-1.jpg" alt="Sample MRI 1" /></button>
+          <button class="sample-button" type="button" data-sample="samples/sample-2.jpg"><img src="samples/sample-2.jpg" alt="Sample MRI 2" /></button>
+          <button class="sample-button" type="button" data-sample="samples/sample-3.jpg"><img src="samples/sample-3.jpg" alt="Sample MRI 3" /></button>
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <h2>How it works</h2>
+        <p>Your image is prepared in your browser and evaluated by an ONNX version of a VGG16 classifier. Nothing is uploaded to a server.</p>
+      </section>
+
+      <aside class="disclaimer">Educational project, not a medical diagnosis. Consult a doctor.</aside>
+    </main>
+  </body>
+</html>
